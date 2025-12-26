@@ -1,0 +1,39 @@
+{% extends 'cocktails/base.html' %}
+
+{% block content %}
+<div class="constructor-container">
+    <h2><i class="fas fa-tools"></i> Выберите ваши ингредиенты</h2>
+    <form method="post" action="{% url 'find_cocktail' %}">
+        {% csrf_token %}
+        
+        <div class="ingredients-grid">
+            {% for ingredient in ingredients %}
+            <div class="ingredient-item">
+                <input type="checkbox" id="ingredient{{ forloop.counter }}" name="ingredients" value="{{ ingredient }}">
+                <label for="ingredient{{ forloop.counter }}">
+                    <i class="fas fa-glass-whiskey"></i> {{ ingredient|title }}
+                </label>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">
+                <i class="fas fa-search"></i> Найти коктейли
+            </button>
+            <button type="reset" class="btn-secondary">
+                <i class="fas fa-redo"></i> Сбросить
+            </button>
+        </div>
+    </form>
+    
+    <div class="examples">
+        <h3><i class="fas fa-lightbulb"></i> Примеры популярных комбинаций:</h3>
+        <ul>
+            <li><strong>Long Island:</strong> ром + водка + джин + текила</li>
+            <li><strong>Мохито:</strong> ром + мята + лайм</li>
+            <li><strong>Кровавая Мэри:</strong> водка + томатный сок</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

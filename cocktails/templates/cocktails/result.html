@@ -1,0 +1,90 @@
+{% extends 'cocktails/base.html' %}
+
+{% block title %}Результаты поиска - Алкогольный Конструктор{% endblock %}
+
+{% block content %}
+<div class="results-container">
+    <a href="{% url 'index' %}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Назад к конструктору
+    </a>
+    
+    <h2><i class="fas fa-search"></i> Результаты поиска</h2>
+    
+    {% if selected_ingredients %}
+    <div class="selected-ingredients">
+        <h3>Выбранные ингредиенты:</h3>
+        <div class="ingredients-tags">
+            {% for ingredient in selected_ingredients %}
+            <span class="ingredient-tag">
+                <i class="fas fa-check-circle"></i> {{ ingredient|title }}
+            </span>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+    
+    {% if cocktails %}
+    <div class="cocktails-found">
+        <h3>Найденные коктейли:</h3>
+        <div class="cocktails-grid">
+            {% for cocktail in cocktails %}
+            <div class="cocktail-card">
+                <div class="cocktail-header">
+                    <h4>{{ cocktail.name }}</h4>
+                    {% if cocktail.match_percentage %}
+                    <span class="match-badge">{{ cocktail.match_percentage|floatformat:0 }}% совпадение</span>
+                    {% endif %}
+                </div>
+                <p class="cocktail-description">{{ cocktail.description }}</p>
+                
+                <div class="cocktail-details">
+                    <h5><i class="fas fa-list-ul"></i> Ингредиенты:</h5>
+                    <ul>
+                        {% for ingredient in cocktail.ingredients %}
+                        <li {% if ingredient in selected_ingredients %}class="matched"{% endif %}>
+                            {% if ingredient in selected_ingredients %}
+                            <i class="fas fa-check"></i>
+                            {% else %}
+                            <i class="fas fa-circle"></i>
+                            {% endif %}
+                            {{ ingredient|title }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    
+                    <h5><i class="fas fa-clipboard-list"></i> Рецепт:</h5>
+                    <p>{{ cocktail.recipe }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+    <div class="no-results">
+        <i class="fas fa-exclamation-triangle"></i>
+        <h3>К сожалению, не найдено коктейлей с выбранными ингредиентами</h3>
+        <p>Попробуйте выбрать другие ингредиенты или посмотрите все доступные коктейли:</p>
+    </div>
+    {% endif %}
+    
+    <div class="all-cocktails">
+        <h3><i class="fas fa-cocktail"></i> Все доступные коктейли</h3>
+        <div class="all-cocktails-grid">
+            {% for cocktail in all_cocktails %}
+            <div class="cocktail-mini-card">
+                <h4>{{ cocktail.name }}</h4>
+                <p>{{ cocktail.description }}</p>
+                <div class="mini-ingredients">
+                    {% for ingredient in cocktail.ingredients|slice:":3" %}
+                    <span>{{ ingredient|title }}</span>
+                    {% endfor %}
+                    {% if cocktail.ingredients|length > 3 %}
+                    <span>+{{ cocktail.ingredients|length|add:"-3" }} more</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
